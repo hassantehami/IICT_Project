@@ -1,0 +1,759 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Coffee Fanatics - Full E-Commerce Experience</title>
+        
+        <!-- Google Fonts for decorative (Dancing Script) and body (Roboto) text -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+        
+        <style>
+            /* --- 1. Global Variables and Reset --- */
+            :root {
+                --color-dark: #6B2A2F;       /* Deep reddish-brown (Best Sellers, Checkout sidebar) */
+                --color-medium: #9E666A;     /* Muted mauve/reddish-brown (Cart, Login) */
+                --color-accent-blue: #4299E1; /* Pay Now Button */
+                --color-text-light: #FFFFFF;
+                --color-text-muted: #D4C6C7;
+                --font-script: 'Dancing Script', cursive;
+                --font-sans: 'Roboto', sans-serif;
+                --rounded-super: 40px;
+                --rounded-large: 12px;
+            }
+
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-family: var(--font-sans);
+                background-color: #f7f7f7;
+                min-height: 100vh;
+            }
+
+            /* --- 2. Layout and Navigation --- */
+            .page-section {
+                display: none;
+                width: 100%;
+                margin: 1rem 0;
+                border-radius: var(--rounded-large);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .container {
+                max-width: 1280px;
+                margin: 0 auto;
+                padding: 1rem 1rem;
+            }
+
+            .navbar {
+                background-color: var(--color-dark);
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            }
+
+            .navbar-content {
+                max-width: 1280px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                height: 64px;
+                padding: 0 1rem;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+                letter-spacing: 0.1em;
+                font-weight: 700;
+                color: var(--color-text-light);
+                cursor: pointer;
+                text-decoration: none;
+                transition: color 0.3s;
+            }
+
+            .nav-link, .logo-text:hover {
+                color: var(--color-text-muted);
+            }
+
+            .nav-links button {
+                background: none;
+                border: none;
+                color: var(--color-text-light);
+                font-weight: 500;
+                padding: 0.5rem 0.75rem;
+                cursor: pointer;
+                transition: color 0.3s;
+            }
+            
+            .nav-links button:hover {
+                color: var(--color-text-muted);
+            }
+            
+            /* --- 3. Typography and Component Styles --- */
+            .page-title-script {
+                font-family: var(--font-script);
+                font-size: 3.5rem;
+                line-height: 1;
+                color: var(--color-text-light);
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+                text-align: center;
+            }
+            
+            @media (min-width: 768px) {
+                .page-title-script {
+                    font-size: 5rem;
+                }
+            }
+
+            .btn-primary {
+                background-color: var(--color-dark);
+                color: var(--color-text-light);
+                font-weight: 700;
+                padding: 0.75rem 2rem;
+                border-radius: 9999px; /* Full rounded */
+                border: none;
+                cursor: pointer;
+                transition: background-color 0.3s, transform 0.2s;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+
+            .btn-primary:hover {
+                background-color: #5a2226;
+                transform: scale(1.03);
+            }
+
+            .input-style {
+                width: 100%;
+                padding: 0.75rem;
+                border-radius: var(--rounded-large);
+                border: 1px solid var(--color-text-muted);
+                background-color: transparent;
+                color: var(--color-text-light);
+                transition: border-color 0.3s;
+            }
+
+            .input-style::placeholder {
+                color: var(--color-text-muted);
+                opacity: 0.7;
+            }
+
+            .input-style:focus {
+                outline: none;
+                border-color: var(--color-text-light);
+            }
+            
+            /* --- 4. Product Card Styles (Best Sellers) --- */
+            .product-cards {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            @media (min-width: 768px) {
+                .product-cards {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+            
+            .product-card {
+                background-color: white;
+                border-radius: var(--rounded-super);
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                padding: 1rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                transition: transform 0.3s;
+            }
+            
+            .product-card:hover {
+                transform: scale(1.05);
+            }
+
+            .product-card-image-wrapper {
+                width: 100%;
+                height: 12rem;
+                margin-bottom: 1rem;
+            }
+            
+            .product-image {
+                border-radius: 1.5rem;
+                height: 100%;
+                width: 100%;
+                object-fit: cover;
+                background-size: cover;
+                background-position: center;
+            }
+            
+            .img-iced-matcha { background-image: url('https://placehold.co/300x300/e8f5e9/2e7d32?text=Matcha'); }
+            .img-americano { background-image: url('https://placehold.co/300x300/a1887f/3e2723?text=Coffee'); }
+            .img-latte { background-image: url('https://placehold.co/300x300/fbe9e7/6d4c41?text=Latte'); }
+
+            .product-card-divider {
+                height: 2px;
+                width: 50%;
+                background-color: #ccc;
+                margin: 0.5rem auto;
+            }
+            
+            .product-card-price {
+                font-size: 2rem;
+                font-weight: 800;
+                color: var(--color-dark);
+            }
+
+            /* --- 5. Cart/Checkout Layout --- */
+            .cart-checkout-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                min-height: 70vh;
+            }
+            
+            @media (min-width: 1024px) {
+                .cart-checkout-grid {
+                    grid-template-columns: 2fr 1fr;
+                }
+            }
+
+            /* Cart Page Specific */
+            #cart .cart-details {
+                padding: 2rem;
+            }
+            
+            #cart .order-summary {
+                background-color: var(--color-dark);
+                color: var(--color-text-light);
+                padding: 2rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .cart-table-header, .cart-item-row {
+                display: grid;
+                grid-template-columns: 3fr 1fr 1fr 1fr;
+                padding: 1rem 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+                align-items: center;
+                font-size: 0.875rem;
+            }
+            .cart-table-header {
+                font-weight: 600;
+                border-bottom: 2px solid var(--color-text-muted);
+            }
+
+            .cart-item-details {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .product-thumb {
+                width: 4rem; 
+                height: 4rem;
+                border-radius: var(--rounded-large);
+                background-color: white;
+                padding: 0.5rem;
+                flex-shrink: 0;
+            }
+
+            .qty-input {
+                width: 3rem;
+                padding: 0.25rem;
+                text-align: center;
+                border-radius: 6px;
+                background: transparent;
+                border: 1px solid var(--color-text-muted);
+                color: var(--color-text-light);
+            }
+
+            /* Checkout Page Specific */
+            #checkout .payment-form {
+                background-color: var(--color-dark);
+                color: var(--color-text-light);
+                padding: 2rem;
+                border-radius: var(--rounded-large) 0 0 var(--rounded-large);
+            }
+            
+            #checkout .review-summary {
+                background-color: white;
+                color: #333;
+                padding: 2rem;
+                border-radius: 0 var(--rounded-large) var(--rounded-large) 0;
+            }
+
+            /* --- 6. Message Box --- */
+            #message-box {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background-color: #38a169;
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+                z-index: 1000;
+                opacity: 0;
+                transition: opacity 0.3s;
+            }
+            
+            .hidden {
+                display: none !important;
+            }
+
+        </style>
+    </head>
+    <body onload="navigate('home')">
+
+        <!-- Global Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="logo">
+                    <button onclick="navigate('home')" class="logo-text">
+                        COFFEE FANATICS
+                    </button>
+                </div>
+                <div class="nav-links">
+                    <button onclick="navigate('home')">Home</button>
+                    <button onclick="navigate('best-sellers')">Best Sellers</button>
+                    <button onclick="navigate('menu-categories')">Categories</button>
+                    <button onclick="navigate('login')">Account</button>
+                    <button onclick="navigate('cart')" style="display: flex; align-items: center;">
+                        <!-- Shopping Cart Icon (Simple SVG) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 12.42a2 2 0 0 0 2 1.58h9.72a2 2 0 0 0 2-1.58L23 6H6"/></svg>
+                        Cart
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+
+            <!-- 1. HOME PAGE (Initial View) -->
+            <section id="home" class="page-section" style="background-color: var(--color-dark); padding: 5rem 1.5rem; text-align: center;">
+                <p style="font-size: 1.5rem; color: var(--color-text-light); margin-bottom: 1rem; letter-spacing: 2px; opacity: 0.8;">
+                    COFFEE FANATICS
+                </p>
+                <h1 class="page-title-script" style="font-size: 4rem; margin-bottom: 2rem;">
+                    Brewed with love,<br> served with warmth.
+                </h1>
+                <button onclick="navigate('best-sellers')" class="btn-primary" style="background-color: var(--color-text-light); color: var(--color-dark); padding: 0.9rem 3rem;">
+                    SHOP NOW
+                </button>
+                <p style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 2rem; opacity: 0.6;">
+                    Contact: 000-000-000 | About | FAQs
+                </p>
+            </section>
+
+            <!-- 2. BEST SELLERS PAGE -->
+            <section id="best-sellers" class="page-section" style="background-color: var(--color-dark); padding: 3rem 1rem;">
+                <h1 class="page-title-script" style="margin-top: 1rem; margin-bottom: 0.5rem;">
+                    Best Seller
+                </h1>
+                <p style="font-size: 1.25rem; color: var(--color-text-light); opacity: 0.8; margin-bottom: 3rem; text-align: center;">
+                    top 3 coffees
+                </p>
+
+                <!-- Product Cards Container -->
+                <div class="product-cards">
+                    <!-- Product Card 1: Iced Matcha -->
+                    <div class="product-card">
+                        <div class="product-card-image-wrapper">
+                            <div class="product-image img-iced-matcha"></div>
+                        </div>
+                        <div style="width: 100%; text-align: center;">
+                            <p style="font-size: 1.125rem; font-weight: 700; color: #333;">Iced Matcha</p>
+                            <div class="product-card-divider"></div>
+                            <p class="product-card-price">$9.00</p>
+                            <button onclick="addToCart('Iced Matcha', 9.00)" class="btn-primary" style="margin-top: 1rem; font-size: 0.875rem;">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2: Americano -->
+                    <div class="product-card">
+                        <div class="product-card-image-wrapper">
+                            <div class="product-image img-americano"></div>
+                        </div>
+                        <div style="width: 100%; text-align: center;">
+                            <p style="font-size: 1.125rem; font-weight: 700; color: #333;">Americano</p>
+                            <div class="product-card-divider"></div>
+                            <p class="product-card-price">$5.00</p>
+                            <button onclick="addToCart('Americano', 5.00)" class="btn-primary" style="margin-top: 1rem; font-size: 0.875rem;">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3: Latte -->
+                    <div class="product-card">
+                        <div class="product-card-image-wrapper">
+                            <div class="product-image img-latte"></div>
+                        </div>
+                        <div style="width: 100%; text-align: center;">
+                            <p style="font-size: 1.125rem; font-weight: 700; color: #333;">Latte</p>
+                            <div class="product-card-divider"></div>
+                            <p class="product-card-price">$8.00</p>
+                            <button onclick="addToCart('Latte', 8.00)" class="btn-primary" style="margin-top: 1rem; font-size: 0.875rem;">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <p style="font-size: 0.875rem; color: var(--color-text-light); margin-top: 3rem; opacity: 0.6; text-align: right;">
+                    @Coffee Fanatics - Crafted with Passion
+                </p>
+            </section>
+            
+            <!-- 3. CATEGORIES / MENU PAGE -->
+            <section id="menu-categories" class="page-section" style="background-color: white; padding: 2rem;">
+                <h2 style="font-size: 2.25rem; font-weight: 300; color: var(--color-dark); margin-bottom: 2.5rem;">Our Menu Categories</h2>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                    
+                    <!-- Category Card: Most Sold -->
+                    <div style="background-color: #f9f9f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); border-top: 4px solid var(--color-dark);">
+                        <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--color-dark); margin-bottom: 1rem;">MOST SOLD</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="display: flex; justify-content: space-between; padding: 0.25rem 0;"><span>• Americano</span> <span style="font-weight: 600;">$5.00</span></li>
+                            <li style="display: flex; justify-content: space-between; padding: 0.25rem 0;"><span>• Iced Matcha</span> <span style="font-weight: 600;">$9.00</span></li>
+                            <li style="display: flex; justify-content: space-between; padding: 0.25rem 0;"><span>• Latte</span> <span style="font-weight: 600;">$8.00</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Category Card: Daily Deal -->
+                    <div style="background-color: #f9f9f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); border-top: 4px solid var(--color-medium);">
+                        <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--color-medium); margin-bottom: 1rem;">DAILY DEAL</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.25rem 0;">• Special Iced Tea</li>
+                            <li style="padding: 0.25rem 0;">• Spanish Latte</li>
+                            <li style="padding: 0.25rem 0;">• CAPPUCCINO</li>
+                            <li style="padding: 0.25rem 0;">• BLACK COFFEE</li>
+                            <li style="padding: 0.25rem 0;">• and more...</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Category Card: Sweet Treats -->
+                    <div style="background-color: #f9f9f9; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); border-top: 4px solid var(--color-accent-blue);">
+                        <h3 style="font-size: 1.5rem; font-weight: 700; color: var(--color-accent-blue); margin-bottom: 1rem;">SWEET TREATS</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="padding: 0.25rem 0;">• Donuts</li>
+                            <li style="padding: 0.25rem 0;">• Croissant</li>
+                            <li style="padding: 0.25rem 0;">• Home Baked Cheese Cake</li>
+                            <li style="padding: 0.25rem 0;">• Cake Pops</li>
+                            <li style="padding: 0.25rem 0;">• and more...</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2.5rem;">
+                    <button onclick="navigate('best-sellers')" class="btn-primary">
+                        View All Products
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. SHOPPING CART PAGE -->
+            <section id="cart" class="page-section" style="background-color: var(--color-medium); color: var(--color-text-light); overflow: hidden;">
+                <!-- Grid Layout -->
+                <div class="cart-checkout-grid">
+                    
+                    <!-- Left Column: Shopping Cart Details -->
+                    <div class="cart-details">
+                        <h2 style="font-size: 2.25rem; font-weight: 300; margin-bottom: 2rem;">Shopping cart</h2>
+                        
+                        <!-- Table Headers -->
+                        <div class="cart-table-header">
+                            <span style="font-weight: 600;">Product Details</span>
+                            <span style="font-weight: 600;">Quantity</span>
+                            <span style="font-weight: 600;">Price</span>
+                            <span style="font-weight: 600;">Total</span>
+                        </div>
+
+                        <!-- Cart Items will be dynamically inserted here -->
+                        <div id="cart-items-container">
+                            <!-- Initial Placeholder Item -->
+                            <div class="cart-item-row">
+                                <div class="cart-item-details">
+                                    <div class="product-thumb" style="background-image: url('https://placehold.co/80x80/fbe9e7/6d4c41?text=☕'); background-size: cover;"></div>
+                                    <span style="font-weight: 500;">Latte</span>
+                                </div>
+                                <div>
+                                    <input type="number" value="1" min="1" class="qty-input" onchange="updateItemQuantity('Latte', this.value)">
+                                </div>
+                                <span style="opacity: 0.8;">$8.00</span>
+                                <span style="font-weight: 700;">$8.00</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Continue Shopping Link -->
+                        <button onclick="navigate('menu-categories')" style="background: none; border: none; color: var(--color-text-light); text-decoration: underline; margin-top: 1.5rem; cursor: pointer; opacity: 0.8;">
+                            Continue Shopping
+                        </button>
+                    </div>
+                    
+                    <!-- Right Column: Order Summary -->
+                    <div class="order-summary">
+                        <div>
+                            <h3 style="font-size: 1.5rem; font-weight: 300; margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.4);">Order Summary</h3>
+                            
+                            <!-- Total Line Item -->
+                            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.4);">
+                                <span style="font-size: 1.25rem; font-weight: 300;">Total:</span>
+                                <span id="cart-total-display" style="font-size: 2rem; font-weight: 700;">$8.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div style="margin-top: 2.5rem;">
+                            <button onclick="navigate('checkout')" style="width: 100%; background-color: var(--color-text-light); color: var(--color-dark); font-weight: 700; font-size: 1.125rem; padding: 0.75rem; border-radius: 6px; border: none; cursor: pointer; transition: background-color 0.3s;">
+                                Proceed to Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 5. LOGIN / CREATE ACCOUNT PAGE -->
+            <section id="login" class="page-section" style="background-color: var(--color-medium); padding: 3rem; color: var(--color-text-light);">
+                <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+                    <h2 style="font-size: 2.25rem; font-weight: 300; margin-bottom: 0.5rem;">COFFEE FANATIC</h2>
+                    <p style="font-family: var(--font-script); font-size: 1.25rem; margin-bottom: 2.5rem;">BREWED WITH LOVE</p>
+
+                    <!-- Form Container -->
+                    <div style="text-align: left;">
+                        <h3 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">CREATE ACCOUNT</h3>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1rem;">
+                            <input type="text" placeholder="First name" class="input-style">
+                            <input type="text" placeholder="Last name" class="input-style">
+                        </div>
+                        
+                        <input type="email" placeholder="Email" class="input-style" style="margin-bottom: 1rem;">
+                        <input type="password" placeholder="Password" class="input-style" style="margin-bottom: 1.5rem;">
+                        
+                        <button style="width: 100%; background-color: var(--color-text-light); color: var(--color-dark); font-weight: 700; font-size: 1.125rem; padding: 0.75rem; border-radius: 6px; border: none; cursor: pointer; transition: background-color 0.3s;">
+                            Create Account
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; font-size: 0.875rem;">
+                        <button style="background: none; border: none; color: var(--color-text-light); text-decoration: underline; cursor: pointer;">
+                            Sign in as guest
+                        </button>
+                        <p style="color: var(--color-text-muted); margin-top: 0.5rem;">Already have an account? <a href="#" style="color: var(--color-text-light); text-decoration: underline;">Sign In</a></p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 6. CHECKOUT / PAYMENT PAGE -->
+            <section id="checkout" class="page-section" style="overflow: hidden;">
+                <div class="cart-checkout-grid">
+                    
+                    <!-- Left Column: Payment Input -->
+                    <div class="payment-form">
+                        <h2 style="font-size: 2.25rem; font-weight: 300; margin-bottom: 0.5rem;">Payment & Shipping</h2>
+                        <div style="height: 2px; width: 25%; background-color: rgba(255, 255, 255, 0.5); margin-bottom: 2.5rem;"></div>
+                        
+                        <!-- Form Fields -->
+                        <div style="max-width: 450px; margin: 0 auto 0 0; display: flex; flex-direction: column; gap: 1rem;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Payment Method</h3>
+
+                            <input type="text" placeholder="Name on Card" class="input-style">
+                            <input type="text" placeholder="Card Number" class="input-style">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <input type="text" placeholder="Expiry Date (MM/YY)" class="input-style">
+                                <input type="text" placeholder="CVV" class="input-style">
+                            </div>
+                            
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.5rem;">Shipping Details</h3>
+                            <input type="text" placeholder="Street Address" class="input-style">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <input type="text" placeholder="City" class="input-style">
+                                <input type="text" placeholder="Zip Code" class="input-style">
+                            </div>
+
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Order Summary & Review -->
+                    <div class="review-summary">
+                        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem;">Order Summary</h3>
+                        
+                        <!-- Product Review Card -->
+                        <div style="background-color: #f9f9f9; padding: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); display: flex; align-items: center; margin-bottom: 1.5rem;">
+                            <div style="width: 4rem; height: 4rem; border-radius: 6px; background-color: white; padding: 0.25rem; flex-shrink: 0;">
+                                <div style="width: 100%; height: 100%; border-radius: 50%; background-image: url('https://placehold.co/80x80/fbe9e7/6d4c41?text=☕'); background-size: cover;"></div>
+                            </div>
+                            <div style="margin-left: 1rem; flex-grow: 1;">
+                                <p style="font-weight: 600;">Latte</p>
+                                <p style="font-size: 0.875rem; color: #666;">Qty: 1</p>
+                            </div>
+                            <span style="font-weight: 700; font-size: 1.25rem;">$8.00</span>
+                        </div>
+
+                        <!-- Offer Input -->
+                        <div style="margin-bottom: 1.5rem;">
+                            <input type="text" placeholder="Offers / Promo Code" style="width: 100%; padding: 0.75rem; border-radius: 12px; border: 1px solid #ccc; font-size: 0.875rem; outline: none;">
+                        </div>
+                        
+                        <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 0.5rem; padding-top: 1rem; border-top: 1px solid #ddd;">Payment Details</h3>
+                        <div style="font-size: 0.875rem; line-height: 1.5;">
+                            <div style="display: flex; justify-content: space-between;"><span>Order Total:</span> <span>$8.00</span></div>
+                            <div style="display: flex; justify-content: space-between;"><span>Delivery:</span> <span>$2.00</span></div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.125rem; padding-top: 0.5rem; border-top: 1px solid #ccc; margin-top: 0.5rem;"><span>TOTAL:</span> <span style="color: var(--color-accent-blue);">$10.00</span></div>
+                        </div>
+                        
+                        <!-- Address Selection Placeholder -->
+                        <div style="margin-top: 2rem; margin-bottom: 1.5rem; padding: 0.75rem; background-color: #f0f0f0; border-radius: 8px; font-size: 0.875rem; border: 1px solid #eee;">
+                            Deliver to: 12,345 E Example St...
+                        </div>
+
+                        <!-- Pay Now Button -->
+                        <button style="width: 100%; background-color: var(--color-accent-blue); color: white; font-weight: 700; font-size: 1.125rem; padding: 0.75rem; border-radius: 6px; border: none; cursor: pointer; transition: background-color 0.3s; box-shadow: 0 4px 6px rgba(66, 153, 225, 0.5);">
+                            Pay Now ($10.00)
+                        </button>
+                        <p style="font-size: 0.75rem; text-align: center; color: #999; margin-top: 0.5rem;">Secure payment powered by Notewise</p>
+                    </div>
+                </div>
+            </section>
+            
+            
+            <!-- Error/Success Message Box (replaces alert()) -->
+            <div id="message-box" class="hidden" style="position: fixed; bottom: 20px; right: 20px; background-color: var(--color-dark); color: white; padding: 1rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); z-index: 1000; opacity: 0; transition: opacity 0.3s;">
+                <p id="message-text"></p>
+            </div>
+
+        </div> <!-- End of main content container -->
+
+        <!-- JavaScript for Page Navigation and Cart Logic -->
+        <script>
+            // State for tracking the current page
+            let currentPage = 'home';
+            
+            // Simple data structure for the cart
+            let cart = [
+                { name: "Latte", price: 8.00, qty: 1 } // Pre-load with the example item
+            ];
+
+            // --- Utility Functions ---
+
+            // Function to display messages (replaces alert())
+            function showMessage(text) {
+                const box = document.getElementById('message-box');
+                const messageText = document.getElementById('message-text');
+                messageText.textContent = text;
+                box.style.display = 'block';
+                box.style.opacity = '1';
+                setTimeout(() => {
+                    box.style.opacity = '0';
+                    setTimeout(() => {
+                        box.style.display = 'none';
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Function to handle page switching
+            function navigate(pageId) {
+                // Hide all sections
+                document.querySelectorAll('.page-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+
+                // Show the target section
+                const targetSection = document.getElementById(pageId);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    currentPage = pageId;
+                    
+                    // Special actions on specific page loads
+                    if (pageId === 'cart') {
+                        renderCartItems();
+                        updateCartTotal();
+                    }
+                }
+                window.scrollTo(0, 0); // Scroll to top on navigation
+            }
+            
+            // Function to add a product to the cart
+            function addToCart(name, price) {
+                const existingItem = cart.find(item => item.name === name);
+                if (existingItem) {
+                    existingItem.qty += 1;
+                } else {
+                    cart.push({ name, price, qty: 1 });
+                }
+                showMessage(`${name} added to cart!`);
+                // Optionally navigate to cart to review, or stay on Best Sellers
+            }
+            
+            // Function to update quantity for a specific item
+            function updateItemQuantity(name, newQty) {
+                const item = cart.find(i => i.name === name);
+                const quantity = parseInt(newQty);
+                
+                if (item && quantity > 0) {
+                    item.qty = quantity;
+                    renderCartItems(); // Re-render to update totals
+                    updateCartTotal();
+                } else if (item && quantity === 0) {
+                    // Remove item if quantity is zero
+                    cart = cart.filter(i => i.name !== name);
+                    renderCartItems();
+                    updateCartTotal();
+                    showMessage(`Removed ${name} from cart.`);
+                }
+            }
+
+            // Function to render cart items in the table
+            function renderCartItems() {
+                const container = document.getElementById('cart-items-container');
+                if (!container) return; 
+                
+                container.innerHTML = cart.map(item => {
+                    const total = (item.price * item.qty).toFixed(2);
+                    const imageUrl = item.name === "Latte" ? 'https://placehold.co/80x80/fbe9e7/6d4c41?text=☕' : 
+                                    item.name === "Americano" ? 'https://placehold.co/80x80/a1887f/3e2723?text=☕' :
+                                    'https://placehold.co/80x80/e8f5e9/2e7d32?text=🌿';
+                    return `
+                        <div class="cart-item-row">
+                            <div class="cart-item-details">
+                                <div class="product-thumb" style="background-image: url('${imageUrl}'); background-size: cover;"></div>
+                                <span style="font-weight: 500;">${item.name}</span>
+                            </div>
+                            <div>
+                                <input type="number" value="${item.qty}" min="0" 
+                                    class="qty-input"
+                                    onchange="updateItemQuantity('${item.name}', this.value)">
+                            </div>
+                            <span style="opacity: 0.8;">$${item.price.toFixed(2)}</span>
+                            <span style="font-weight: 700;">$${total}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Function to calculate and update the cart total display
+            function updateCartTotal() {
+                const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                const display = document.getElementById('cart-total-display');
+                if (display) {
+                    display.textContent = `$${total.toFixed(2)}`;
+                }
+            }
+
+
+            // --- Initialization ---
+            // The onload event in the <body> tag calls navigate('home')
+        </script>
+    </body>
+    </html>
